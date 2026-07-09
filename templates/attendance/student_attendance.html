@@ -1,0 +1,170 @@
+{% extends 'attendance/base.html' %}
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h3>My Attendance Report</h3>
+            <p class="text-muted">Student: <strong>{{ student.name }}</strong> ({{ student.enrollment_number }}) | Roll: {{ student.roll_number }}</p>
+        </div>
+    </div>
+
+    <!-- Overall Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm card-stat">
+                <div class="card-body">
+                    <h6 class="card-title">Total Lectures</h6>
+                    <h2 class="text-primary">{{ total_lectures }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm card-stat">
+                <div class="card-body">
+                    <h6 class="card-title">Present</h6>
+                    <h2 class="text-success">{{ present_count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm card-stat">
+                <div class="card-body">
+                    <h6 class="card-title">Absent</h6>
+                    <h2 class="text-danger">{{ absent_count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm card-stat">
+                <div class="card-body">
+                    <h6 class="card-title">Attendance %</h6>
+                    <h2 class="text-info">{{ attendance_percentage }}%</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subject-Wise Attendance -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Subject-Wise Attendance</h5>
+                </div>
+                <div class="card-body">
+                    {% if subject_stats %}
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Total Lectures</th>
+                                    <th>Present</th>
+                                    <th>Absent</th>
+                                    <th>Attendance %</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for subject in subject_stats %}
+                                <tr>
+                                    <td><strong>{{ subject.subject.name }}</strong></td>
+                                    <td>{{ subject.total }}</td>
+                                    <td><span class="badge bg-success">{{ subject.present }}</span></td>
+                                    <td><span class="badge bg-danger">{{ subject.absent }}</span></td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar {% if subject.percentage >= 75 %}bg-success{% elif subject.percentage >= 60 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                                 role="progressbar" 
+                                                 style="width: {{ subject.percentage }}%" 
+                                                 aria-valuenow="{{ subject.percentage }}" 
+                                                 aria-valuemin="0" 
+                                                 aria-valuemax="100">
+                                                {{ subject.percentage }}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if subject.percentage >= 75 %}
+                                            <span class="badge bg-success">Good</span>
+                                        {% elif subject.percentage >= 60 %}
+                                            <span class="badge bg-warning">Fair</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Low</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No attendance records available.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance History -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Recent Attendance History (Last 50 Records)</h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_records %}
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered table-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Day</th>
+                                    <th>Time</th>
+                                    <th>Lecture</th>
+                                    <th>Subject</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for record in recent_records %}
+                                <tr>
+                                    <td>{{ record.date|date:"d M Y" }}</td>
+                                    <td>{{ record.date|date:"D" }}</td>
+                                    <td>{{ record.time|time:"H:i" }}</td>
+                                    <td><span class="badge bg-primary">Lec {{ record.lecture_number }}</span></td>
+                                    <td>{{ record.subject.name }}</td>
+                                    <td>
+                                        {% if record.status == 'present' %}
+                                            <span class="badge bg-success">Present</span>
+                                        {% elif record.status == 'absent' %}
+                                            <span class="badge bg-danger">Absent</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">{{ record.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No attendance records available yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-stat {
+        border-left: 4px solid #0d6efd;
+    }
+    .card-stat:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+    }
+</style>
+{% endblock %}

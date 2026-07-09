@@ -1,0 +1,25 @@
+{% extends 'attendance/base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Mark Attendance</h5>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-4">{{ form.student.label_tag }}{{ form.student }}</div>
+                        <div class="col-md-4">{{ form.classroom.label_tag }}{{ form.classroom }}</div>
+                        <div class="col-md-4">{{ form.subject.label_tag }}{{ form.subject }}</div>
+                        <div class="col-md-3">{{ form.date.label_tag }}{{ form.date }}</div>
+                        <div class="col-md-3">{{ form.time.label_tag }}{{ form.time }}</div>
+                        <div class="col-md-3">{{ form.lecture_number.label_tag }}{{ form.lecture_number }}</div>
+                        <div class="col-md-3">{{ form.status.label_tag }}{{ form.status }}</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3">Submit Attendance</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

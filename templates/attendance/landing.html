@@ -1,0 +1,160 @@
+{% extends 'attendance/base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center mb-4">
+        <div class="col-xl-7 col-lg-8 text-center">
+            <h1 class="display-6 fw-bold">SCRIET Attendance</h1>
+            <p class="text-muted mb-0">Choose one of the options below to continue. Student and teacher actions are separated for a clean experience.</p>
+        </div>
+    </div>
+    <div class="row justify-content-center g-4" id="optionCards">
+        <div class="col-md-4">
+            <button class="card option-card shadow-sm text-start w-100 p-4" data-target="student-login-panel">
+                <div class="card-body p-0">
+                    <h5 class="card-title mb-2">Student Login</h5>
+                    <p class="card-text text-muted">Sign in to view your attendance percentage and history.</p>
+                </div>
+            </button>
+        </div>
+        <div class="col-md-4">
+            <button class="card option-card shadow-sm text-start w-100 p-4" data-target="student-register-panel">
+                <div class="card-body p-0">
+                    <h5 class="card-title mb-2">Student Registration</h5>
+                    <p class="card-text text-muted">Register a new student account and request admin approval.</p>
+                </div>
+            </button>
+        </div>
+        <div class="col-md-4">
+            <button class="card option-card shadow-sm text-start w-100 p-4" data-target="teacher-login-panel">
+                <div class="card-body p-0">
+                    <h5 class="card-title mb-2">Teacher Login</h5>
+                    <p class="card-text text-muted">Sign in to manage attendance and view reports.</p>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 overflow-hidden" id="student-login-panel" style="display:none;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h5 class="mb-1">Student Login</h5>
+                            <p class="text-muted mb-0">Enter your credentials to access your attendance dashboard.</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-secondary" data-close="student-login-panel">Back</button>
+                    </div>
+                    <form method="post" action="{% url 'student_login' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">{{ student_login_form.username.label_tag }}{{ student_login_form.username }}</div>
+                        <div class="mb-3">{{ student_login_form.password.label_tag }}{{ student_login_form.password }}</div>
+                        <button type="submit" class="btn btn-primary w-100">Login as Student</button>
+                    </form>
+                </div>
+            </div>
+            <div class="card shadow-sm border-0 overflow-hidden" id="student-register-panel" style="display:none;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h5 class="mb-1">Student Registration</h5>
+                            <p class="text-muted mb-0">Fill out the registration form to request a new account.</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-secondary" data-close="student-register-panel">Back</button>
+                    </div>
+                    <form method="post" action="{% url 'signup' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">{{ signup_form.full_name.label_tag }}{{ signup_form.full_name }}</div>
+                            <div class="col-md-6">{{ signup_form.enrollment_number.label_tag }}{{ signup_form.enrollment_number }}</div>
+                            <div class="col-md-6">{{ signup_form.roll_number.label_tag }}{{ signup_form.roll_number }}</div>
+                            <div class="col-md-6">{{ signup_form.username.label_tag }}{{ signup_form.username }}</div>
+                            <div class="col-md-6">{{ signup_form.email.label_tag }}{{ signup_form.email }}</div>
+                            <div class="col-md-6">{{ signup_form.student_mobile.label_tag }}{{ signup_form.student_mobile }}</div>
+                            <div class="col-md-6">{{ signup_form.parent_name.label_tag }}{{ signup_form.parent_name }}</div>
+                            <div class="col-md-6">{{ signup_form.parent_mobile.label_tag }}{{ signup_form.parent_mobile }}</div>
+                            <div class="col-md-4">{{ signup_form.branch.label_tag }}{{ signup_form.branch }}</div>
+                            <div class="col-md-4">{{ signup_form.year.label_tag }}{{ signup_form.year }}</div>
+                            <div class="col-md-4">{{ signup_form.semester.label_tag }}{{ signup_form.semester }}</div>
+                            <div class="col-12">{{ signup_form.profile_photo.label_tag }}{{ signup_form.profile_photo }}</div>
+                            <div class="col-md-6">{{ signup_form.password.label_tag }}{{ signup_form.password }}</div>
+                            <div class="col-md-6">{{ signup_form.confirm_password.label_tag }}{{ signup_form.confirm_password }}</div>
+                        </div>
+                        <button class="btn btn-success mt-3 w-100" type="submit">Register Student</button>
+                    </form>
+                </div>
+            </div>
+            <div class="card shadow-sm border-0 overflow-hidden" id="teacher-login-panel" style="display:none;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h5 class="mb-1">Teacher Login</h5>
+                            <p class="text-muted mb-0">Sign in to access teacher attendance tools.</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-secondary" data-close="teacher-login-panel">Back</button>
+                    </div>
+                    <form method="post" action="{% url 'teacher_login' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">{{ teacher_login_form.username.label_tag }}{{ teacher_login_form.username }}</div>
+                        <div class="mb-3">{{ teacher_login_form.password.label_tag }}{{ teacher_login_form.password }}</div>
+                        <button type="submit" class="btn btn-primary w-100">Login as Teacher</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+const optionCards = document.querySelectorAll('#optionCards button');
+const panels = document.querySelectorAll('[id$="-panel"]');
+function hideAll() {
+    panels.forEach(panel => { panel.style.display = 'none'; });
+    optionCards.forEach(card => card.classList.remove('active-card'));
+}
+optionCards.forEach(button => {
+    button.addEventListener('click', () => {
+        hideAll();
+        const target = document.getElementById(button.dataset.target);
+        if (target) {
+            target.style.display = 'block';
+            button.classList.add('active-card');
+            target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+    });
+});
+const backButtons = document.querySelectorAll('[data-close]');
+backButtons.forEach(btn => btn.addEventListener('click', () => {
+    hideAll();
+    window.scrollTo({top:0, behavior:'smooth'});
+}));
+const enrollmentInput = document.querySelector('input[name="enrollment_number"]');
+const usernameInput = document.querySelector('input[name="username"]');
+if(enrollmentInput && usernameInput) {
+    enrollmentInput.addEventListener('input', () => {
+        usernameInput.value = enrollmentInput.value.trim();
+    });
+}
+</script>
+<style>
+.option-card {
+    border: 1px solid #e8eef4;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    cursor: pointer;
+}
+.option-card:hover,
+.option-card.active-card {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    border-color: #0d6efd;
+}
+.form-control {
+    border-radius: .75rem;
+}
+.btn {
+    border-radius: .75rem;
+}
+.card-body h5 {
+    font-weight: 600;
+}
+</style>
+{% endblock %}

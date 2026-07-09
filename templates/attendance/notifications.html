@@ -1,0 +1,28 @@
+{% extends 'attendance/base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5>Notification History</h5>
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr><th>Date</th><th>Student</th><th>Parent Mobile</th><th>Status</th><th>Message</th></tr>
+                </thead>
+                <tbody>
+                    {% for note in notifications %}
+                        <tr>
+                            <td>{{ note.sent_at|default:note.attendance.date }}</td>
+                            <td>{{ note.attendance.student.name }}</td>
+                            <td>{{ note.parent_mobile }}</td>
+                            <td>{{ note.get_status_display }}</td>
+                            <td>{{ note.message|truncatechars:120 }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5">No notifications have been logged yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

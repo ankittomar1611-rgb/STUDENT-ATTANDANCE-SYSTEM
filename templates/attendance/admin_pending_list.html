@@ -1,0 +1,26 @@
+{% extends 'attendance/base.html' %}
+{% block content %}
+<h4>Pending Student Registrations</h4>
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead><tr><th>Name</th><th>Enrollment</th><th>Email</th><th>Phone</th><th>Submitted</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for p in pendings %}
+      <tr>
+        <td>{{ p.full_name }}</td>
+        <td>{{ p.enrollment_number }}</td>
+        <td>{{ p.email }}</td>
+        <td>{{ p.student_mobile }}</td>
+        <td>{{ p.created_at }}</td>
+        <td>
+          <a class="btn btn-sm btn-success" href="{% url 'admin_approve' p.id %}">Approve</a>
+          <a class="btn btn-sm btn-danger" href="{% url 'admin_reject' p.id %}">Reject</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No pending registrations.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

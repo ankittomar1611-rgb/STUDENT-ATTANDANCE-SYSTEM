@@ -1,0 +1,18 @@
+{% extends 'attendance/base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5>Teachers</h5>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead><tr><th>Name</th><th>Mobile</th><th>Class</th></tr></thead>
+                <tbody>{% for teacher in teachers %}
+                    <tr><td>{{ teacher.name }}</td><td>{{ teacher.mobile_number }}</td><td>{{ teacher.assigned_class }}</td></tr>
+                {% empty %}
+                    <tr><td colspan="3">No teachers found.</td></tr>
+                {% endfor %}</tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

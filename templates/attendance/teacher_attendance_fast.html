@@ -1,0 +1,69 @@
+{% extends 'attendance/base.html' %}
+{% block content %}
+<h4>Fast Attendance - {{ teacher.name }}</h4>
+<div class="mb-3">
+  <label>Date</label>
+  <input type="date" id="att_date" class="form-control" value="{{ "now"|date:"Y-m-d" }}">
+</div>
+<div class="mb-3">
+  <label>Time</label>
+  <input type="time" id="att_time" class="form-control" value="{{ "now"|time:"H:i" }}">
+</div>
+<div class="mb-3">
+  <label>Lecture No</label>
+  <input type="number" id="lecture_no" class="form-control" value="1">
+</div>
+<div class="mb-2">
+  <button id="mark_all_present" class="btn btn-success btn-sm">Mark All Present</button>
+  <button id="mark_all_absent" class="btn btn-danger btn-sm">Mark All Absent</button>
+  <button id="save_btn" class="btn btn-primary btn-sm">Save Attendance</button>
+</div>
+<div class="table-responsive">
+  <table class="table table-bordered table-sm" id="students_table">
+    <thead><tr><th>Roll No</th><th>Student Name</th><th>Parent Name</th><th>Enrollment</th><th>Branch</th><th>Semester</th><th>Present</th></tr></thead>
+    <tbody>
+      {% for s in students %}
+      <tr data-student-id="{{ s.id }}">
+        <td>{{ s.roll_number }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.parent_name }}</td>
+        <td>{{ s.enrollment_number }}</td>
+        <td>{{ s.branch }}</td>
+        <td>{{ s.year_semester }}</td>
+        <td><input type="checkbox" class="present_chk" checked></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<script>
+function collectRecords(){
+  const rows = document.querySelectorAll('#students_table tbody tr');
+  const records = [];
+  rows.forEach(r=>{
+    const id = r.dataset.studentId;
+    const present = r.querySelector('.present_chk').checked;
+    records.push({student_id: id, status: present? 'present':'absent', lecture: document.getElementById('lecture_no').value});
+  });
+  return records;
+}
+
+document.getElementById('mark_all_present').addEventListener('click', ()=>{
+  document.querySelectorAll('.present_chk').forEach(c=>c.checked=true);
+});
+document.getElementById('mark_all_absent').addEventListener('click', ()=>{
+  document.querySelectorAll('.present_chk').forEach(c=>c.checked=false);
+});
+
+document.getElementById('save_btn').addEventListener('click', ()=>{
+  const records = collectRecords();
+  const payload = {records: records, date: document.getElementById('att_date').value, time: document.getElementById('att_time').value, subject_id: null};
+  fetch('{% url "mark_attendance_ajax" %}', {
+    method: 'POST', headers: {'Content-Type':'application/json','X-CSRFToken': '{{ csrf_token }}'}, body: JSON.stringify(payload)
+  }).then(r=>r.json()).then(data=>{
+    alert('Attendance saved: '+data.created);
+    window.location.reload();
+  }).catch(e=>{alert('Error saving attendance')});
+});
+</script>
+{% endblock %}

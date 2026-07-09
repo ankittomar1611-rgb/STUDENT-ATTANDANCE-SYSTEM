@@ -1,0 +1,35 @@
+from django.contrib.auth import views as auth_views
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.landing_page, name='landing'),
+    path('login/', views.landing_page, name='login'),
+    path('student/login/', views.StudentLoginView.as_view(), name='student_login'),
+    path('teacher/login/', views.TeacherLoginView.as_view(), name='teacher_login'),
+    path('logout/', views.logout_view, name='logout'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('admin/students/', views.admin_students, name='admin_students'),
+    path('admin/teachers/', views.admin_teachers, name='admin_teachers'),
+    path('admin/classes/', views.admin_classes, name='admin_classes'),
+    path('teacher/attendance/', views.teacher_attendance, name='teacher_attendance'),
+    path('teacher/attendance/history/', views.teacher_attendance_history, name='teacher_attendance_history'),
+    path('student/history/', views.student_history, name='student_history'),
+    path('student/profile/', views.student_profile, name='student_profile'),
+    path('notifications/', views.notifications, name='notifications'),
+    path('change-password/', views.change_password, name='change_password'),
+    path('password-reset/', views.CustomPasswordResetView.as_view(), name='password_reset'),
+    path('password-reset/done/', auth_views.PasswordResetDoneView.as_view(template_name='attendance/password_reset_done.html'), name='password_reset_done'),
+    path('password-reset/<uidb64>/<token>/', views.CustomPasswordResetConfirmView.as_view(), name='password_reset_confirm'),
+    path('password-reset/complete/', auth_views.PasswordResetCompleteView.as_view(template_name='attendance/password_reset_complete.html'), name='password_reset_complete'),
+    path('verify-email/', views.verify_email_request, name='verify_email_request'),
+    path('verify-email/<str:username>/<str:token>/', views.verify_email, name='verify_email'),
+    path('signup/', views.signup, name='signup'),
+    path('verify-otp/<int:pending_id>/', views.verify_otp, name='verify_otp'),
+    path('admin/pending/', views.admin_pending_list, name='admin_pending_list'),
+    path('admin/pending/<int:pending_id>/approve/', views.admin_approve, name='admin_approve'),
+    path('admin/pending/<int:pending_id>/reject/', views.admin_reject, name='admin_reject'),
+    path('teacher/attendance/fast/', views.teacher_fast_attendance, name='teacher_fast_attendance'),
+    path('teacher/attendance/mark/', views.mark_attendance_ajax, name='mark_attendance_ajax'),
+    path('student/attendance/', views.student_attendance, name='student_attendance'),
+]

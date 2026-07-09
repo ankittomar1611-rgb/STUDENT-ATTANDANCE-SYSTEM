@@ -1,0 +1,18 @@
+{% extends 'attendance/base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-3 mb-3"><div class="card shadow-sm card-dashboard"><div class="card-body"><h6>Total Students</h6><h2>{{ total_students }}</h2></div></div></div>
+    <div class="col-md-3 mb-3"><div class="card shadow-sm card-dashboard"><div class="card-body"><h6>Total Teachers</h6><h2>{{ total_teachers }}</h2></div></div></div>
+    <div class="col-md-3 mb-3"><div class="card shadow-sm card-dashboard"><div class="card-body"><h6>Classes</h6><h2>{{ total_classes }}</h2></div></div></div>
+    <div class="col-md-3 mb-3"><div class="card shadow-sm card-dashboard"><div class="card-body"><h6>Notifications</h6><h2>{{ total_notifications }}</h2></div></div></div>
+</div>
+<div class="row mt-4">
+    <div class="col-12"><div class="card shadow-sm"><div class="card-body"><h5>Admin Menu</h5><div class="list-group list-group-horizontal flex-wrap">
+        <a class="list-group-item list-group-item-action" href="{% url 'admin_students' %}">Manage Students</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'admin_teachers' %}">Manage Teachers</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'admin_classes' %}">Manage Classes</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'notifications' %}">Message Reports</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'admin_pending_list' %}">Pending Registrations</a>
+    </div></div></div></div>
+</div>
+{% endblock %}

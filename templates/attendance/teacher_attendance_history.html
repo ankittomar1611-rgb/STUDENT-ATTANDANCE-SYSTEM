@@ -1,0 +1,29 @@
+{% extends 'attendance/base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5>Attendance History</h5>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr><th>Date</th><th>Time</th><th>Student</th><th>Subject</th><th>Status</th><th>Lecture</th></tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record.date }}</td>
+                        <td>{{ record.time|time:'H:i' }}</td>
+                        <td>{{ record.student.name }}</td>
+                        <td>{{ record.subject.name }}</td>
+                        <td>{{ record.get_status_display }}</td>
+                        <td>{{ record.lecture_number }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6">No attendance records found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

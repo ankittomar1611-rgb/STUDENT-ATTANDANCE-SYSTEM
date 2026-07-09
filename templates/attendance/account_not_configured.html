@@ -1,0 +1,15 @@
+{% extends 'attendance/base.html' %}
+{% block content %}
+<div class="row justify-content-center align-items-center vh-100">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h4 class="card-title mb-4">Account Not Configured</h4>
+                <p>Your account exists, but it is not set up as a teacher, student, or admin.</p>
+                <p>Please contact the school administrator to fix your account settings.</p>
+                <a href="{% url 'login' %}" class="btn btn-primary">Back to Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

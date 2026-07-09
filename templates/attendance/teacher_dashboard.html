@@ -1,0 +1,19 @@
+{% extends 'attendance/base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-3 mb-3"><div class="card shadow-sm card-dashboard"><div class="card-body"><h6>Today's Present</h6><h2>{{ present_count }}</h2></div></div></div>
+    <div class="col-md-3 mb-3"><div class="card shadow-sm card-dashboard"><div class="card-body"><h6>Today's Absent</h6><h2>{{ absent_count }}</h2></div></div></div>
+    <div class="col-md-3 mb-3"><div class="card shadow-sm card-dashboard"><div class="card-body"><h6>Attendance %</h6><h2>{{ percentage }}%</h2></div></div></div>
+    <div class="col-md-3 mb-3"><div class="card shadow-sm card-dashboard"><div class="card-body"><h6>Pending Attendance</h6><h2>{{ pending_attendance }}</h2></div></div></div>
+</div>
+<div class="row mt-4">
+    <div class="col-12"><div class="card shadow-sm"><div class="card-body"><h5>Teacher Dashboard</h5>
+        <div class="row">
+            <div class="col-md-4 mb-3"><a class="card h-100 text-decoration-none text-dark" href="{% url 'teacher_attendance_fast' %}"><div class="card-body text-center"><h6>Fast Attendance</h6><p class="mb-0">Quickly mark entire class attendance with a single click.</p></div></a></div>
+            <div class="col-md-4 mb-3"><a class="card h-100 text-decoration-none text-dark" href="{% url 'teacher_attendance' %}"><div class="card-body text-center"><h6>Normal Attendance</h6><p class="mb-0">Mark attendance individually for selected students.</p></div></a></div>
+            <div class="col-md-4 mb-3"><a class="card h-100 text-decoration-none text-dark" href="{% url 'teacher_attendance_history' %}"><div class="card-body text-center"><h6>Attendance Report</h6><p class="mb-0">View the attendance history and performance report.</p></div></a></div>
+        </div>
+    </div></div></div>
+</div>
+{% endblock %}
+
